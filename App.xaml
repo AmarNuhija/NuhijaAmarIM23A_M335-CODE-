@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NuhijaAmarIM23A.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <LinearGradientBrush x:Key="AppBackground" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="{AppThemeBinding Light=#F3F6FB, Dark=#101623}"/>
+                <GradientStop Offset="1" Color="{AppThemeBinding Light=#E6ECF5, Dark=#0A0F1A}"/>
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="OpBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Offset="0" Color="{AppThemeBinding Light=#5C8BFF, Dark=#6B99FF}"/>
+                <GradientStop Offset="1" Color="{AppThemeBinding Light=#3B82F6, Dark=#5F86FF}"/>
+            </LinearGradientBrush>
+
+
+
+            <!-- ===== STYLES ===== -->
+            <!-- Basis-Button -->
+            <Style x:Key="CalcButtonStyle" TargetType="Button">
+                <!-- Background als Brush + AppThemeBinding -->
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{AppThemeBinding Light=#E9EEF5, Dark=#1E2636}"/>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111827, Dark=#FFFFFF}"/>
+                <Setter Property="FontSize" Value="22"/>
+                <Setter Property="CornerRadius" Value="18"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="HeightRequest" Value="64"/>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#50000000" Radius="12" Offset="0,4"/>
+                    </Setter.Value>
+                </Setter>
+
+                <Setter Property="VisualStateManager.VisualStateGroups">
+                    <Setter.Value>
+                        <VisualStateGroupList>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="Pressed">
+                                    <VisualState.Setters>
+                                        <Setter Property="Background">
+                                            <Setter.Value>
+                                                <SolidColorBrush Color="{AppThemeBinding Light=#FFFFFF, Dark=#252F45}"/>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Setter Property="Scale" Value="0.97"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                                <VisualState x:Name="Disabled">
+                                    <VisualState.Setters>
+                                        <Setter Property="Opacity" Value="0.5"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Operatoren -->
+            <Style x:Key="CalcOpButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcButtonStyle}">
+                <Setter Property="Background" Value="{StaticResource OpBrush}"/>
+                <Setter Property="TextColor"  Value="#FFFFFF"/>
+            </Style>
+
+            <!-- Gleichheits-Button -->
+            <Style x:Key="CalcEqualsButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcOpButtonStyle}">
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="HeightRequest" Value="72"/>
+            </Style>
+
+            <Style x:Key="CalcDangerButtonStyle" TargetType="Button" BasedOn="{StaticResource CalcButtonStyle}">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{AppThemeBinding Light=#DC2626, Dark=#FF5C5C}"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="TextColor" Value="#FFFFFF"/>
+            </Style>
+
+            <Style x:Key="DisplayLabelStyle" TargetType="Label">
+                <Setter Property="TextColor" Value="{AppThemeBinding Light=#111827, Dark=#FFFFFF}"/>
+                <Setter Property="FontSize" Value="48"/>
+                <Setter Property="FontAttributes" Value="Bold"/>
+                <Setter Property="HorizontalTextAlignment" Value="End"/>
+                <Setter Property="VerticalTextAlignment" Value="Center"/>
+                <Setter Property="LineBreakMode" Value="NoWrap"/>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#40000000" Radius="10" Offset="0,2"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="DisplayBorderStyle" TargetType="Border">
+                <Setter Property="Background">
+                    <Setter.Value>
+                        <SolidColorBrush Color="{AppThemeBinding Light=#FFFFFF, Dark=#252F45}"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Padding" Value="16"/>
+                <Setter Property="StrokeThickness" Value="0"/>
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="20"/>
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#40000000" Radius="10" Offset="0,2"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="Button" BasedOn="{StaticResource CalcButtonStyle}" />
+            <Style TargetType="Label"  BasedOn="{StaticResource DisplayLabelStyle}" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

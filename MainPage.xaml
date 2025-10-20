@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NuhijaAmarIM23A.MainPage"
+             Padding="18">
+
+    <!-- Hintergrund -->
+    <ContentPage.Background>
+        <StaticResource Key="AppBackground" />
+    </ContentPage.Background>
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <x:Double x:Key="CalcButtonHeight">64</x:Double>
+            <x:Double x:Key="CalcButtonFont">22</x:Double>
+            <x:Double x:Key="DisplayFont">48</x:Double>
+            <x:Double x:Key="GridGap">12</x:Double>
+            <x:Int32  x:Key="ButtonCorner">18</x:Int32>
+
+            <Style TargetType="Button" BasedOn="{StaticResource CalcButtonStyle}">
+                <Setter Property="HeightRequest" Value="{DynamicResource CalcButtonHeight}" />
+                <Setter Property="FontSize"      Value="{DynamicResource CalcButtonFont}" />
+                <Setter Property="CornerRadius"  Value="{DynamicResource ButtonCorner}" />
+            </Style>
+
+            <Style TargetType="Label" BasedOn="{StaticResource DisplayLabelStyle}">
+                <Setter Property="FontSize" Value="{DynamicResource DisplayFont}" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <!-- ===== Toolbar ===== -->
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Theme"         Clicked="OnThemeClicked" />
+        <ToolbarItem Text="History"       Clicked="OnNavigateHistory" />
+        <ToolbarItem Text="Demo"      Clicked="OnPersistenceDemo" />
+        <ToolbarItem Text="GPS-Diagnose"  Clicked="OnGpsDiag"/>
+    </ContentPage.ToolbarItems>
+
+    <!-- ===== Responsive Grundlayout -->
+    <Grid x:Name="Root" ColumnSpacing="{DynamicResource GridGap}" RowSpacing="{DynamicResource GridGap}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition x:Name="HistoryCol" Width="0" />
+            <ColumnDefinition x:Name="CenterCol"  Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Verlauf links  -->
+        <CollectionView x:Name="HistoryView"
+                        Grid.Column="1"
+                        IsVisible="False"
+                        ItemsSource="{Binding History}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeShape="RoundRectangle 12" Padding="10" Margin="0,0,0,8"
+                            BackgroundColor="{StaticResource Surface}">
+                        <!-- Wenn dein HistoryItem 'Expression' & 'Result' hat, zeig beides: -->
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{Binding Expression}" FontSize="14" TextColor="{StaticResource TextSecondary}" />
+                            <Label Text="{Binding Result}"     FontSize="16" TextColor="{StaticResource TextPrimary}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Zentrum: Display + Tasten -->
+        <Grid Grid.Column="2" x:Name="ContentArea" WidthRequest="420">
+            <Grid RowSpacing="{DynamicResource GridGap}" ColumnSpacing="{DynamicResource GridGap}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Display -->
+                <Border Grid.Row="0" Grid.ColumnSpan="4" Style="{StaticResource DisplayBorderStyle}">
+                    <Border.GestureRecognizers>
+                        <!-- Wisch nach links = Backspace -->
+                        <SwipeGestureRecognizer Direction="Left"  Swiped="OnSwipeLeft" />
+                        <!-- Wisch nach unten = AC -->
+                        <SwipeGestureRecognizer Direction="Down"  Swiped="OnSwipeDown" />
+                    </Border.GestureRecognizers>
+
+                    <Label x:Name="Display" Text="0" />
+                </Border>
+
+                <!-- Reihe: AC, ±, ⌫, ÷ -->
+                <Button Grid.Row="1" Grid.Column="0" Text="AC" Clicked="ClearClicked"     Style="{StaticResource CalcDangerButtonStyle}" />
+                <Button Grid.Row="1" Grid.Column="1" Text="±"  Clicked="ToggleSignClicked" />
+                <Button Grid.Row="1" Grid.Column="2" Text="⌫"  Clicked="BackspaceClicked"  />
+                <Button Grid.Row="1" Grid.Column="3" Text="÷"  Clicked="OperatorClicked"   Style="{StaticResource CalcOpButtonStyle}" />
+
+                <!-- Reihe: 7 8 9 × -->
+                <Button Grid.Row="2" Grid.Column="0" Text="7" Clicked="NumberClicked"/>
+                <Button Grid.Row="2" Grid.Column="1" Text="8" Clicked="NumberClicked"/>
+                <Button Grid.Row="2" Grid.Column="2" Text="9" Clicked="NumberClicked"/>
+                <Button Grid.Row="2" Grid.Column="3" Text="×" Clicked="OperatorClicked"    Style="{StaticResource CalcOpButtonStyle}" />
+
+                <!-- Reihe: 4 5 6 − -->
+                <Button Grid.Row="3" Grid.Column="0" Text="4" Clicked="NumberClicked"/>
+                <Button Grid.Row="3" Grid.Column="1" Text="5" Clicked="NumberClicked"/>
+                <Button Grid.Row="3" Grid.Column="2" Text="6" Clicked="NumberClicked"/>
+                <Button Grid.Row="3" Grid.Column="3" Text="−" Clicked="OperatorClicked"    Style="{StaticResource CalcOpButtonStyle}" />
+
+                <!-- Reihe: 1 2 3 + -->
+                <Button Grid.Row="4" Grid.Column="0" Text="1" Clicked="NumberClicked"/>
+                <Button Grid.Row="4" Grid.Column="1" Text="2" Clicked="NumberClicked"/>
+                <Button Grid.Row="4" Grid.Column="2" Text="3" Clicked="NumberClicked"/>
+                <Button Grid.Row="4" Grid.Column="3" Text="+" Clicked="OperatorClicked"    Style="{StaticResource CalcOpButtonStyle}" />
+
+                <!-- Reihe: 0 (colspan 2), . , = -->
+                <Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" Text="0" Clicked="NumberClicked"/>
+                <Button Grid.Row="5" Grid.Column="2" Text="." Clicked="DotClicked"/>
+                <Button Grid.Row="5" Grid.Column="3" Text="=" Clicked="EqualsClicked"      Style="{StaticResource CalcEqualsButtonStyle}" />
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>  
